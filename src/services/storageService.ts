@@ -39,7 +39,9 @@ class StorageService {
     if (!this.isBrowser()) return INITIAL_TASKS;
     try {
       const data = localStorage.getItem(STORAGE_KEYS.TASKS);
-      return data ? JSON.parse(data) : [];
+      if (!data) return [];
+      const parsed = JSON.parse(data);
+      return Array.isArray(parsed) ? parsed : [];
     } catch (e) {
       console.error('Error reading tasks from localStorage:', e);
       return [];
@@ -59,7 +61,9 @@ class StorageService {
     if (!this.isBrowser()) return INITIAL_PROJECTS;
     try {
       const data = localStorage.getItem(STORAGE_KEYS.PROJECTS);
-      return data ? JSON.parse(data) : [];
+      if (!data) return [];
+      const parsed = JSON.parse(data);
+      return Array.isArray(parsed) ? parsed : [];
     } catch (e) {
       console.error('Error reading projects from localStorage:', e);
       return [];

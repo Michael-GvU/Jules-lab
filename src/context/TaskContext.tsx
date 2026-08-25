@@ -147,6 +147,7 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
    * - Do NOT delete any tasks associated with that project.
    * - Remove the project association from those tasks (projectId = null).
    * - The tasks remain available in the task list.
+   * - If the deleted project was actively filtered, reset filter to 'all'.
    */
   const deleteProject = (id: string) => {
     // 1. Remove project
@@ -166,9 +167,12 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     });
     updateTasksState(nextTasks);
 
-    // Clear selection if needed
+    // Clear selection & reset filter if needed
     if (selectedProjectId === id) {
       setSelectedProjectId(null);
+    }
+    if (filters.projectId === id) {
+      setFilters((prev) => ({ ...prev, projectId: 'all' }));
     }
   };
 
@@ -232,7 +236,7 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
         if (field === 'dueDate') {
           if (!a.dueDate && !b.dueDate) return 0;
-          if (!a.dueDate) return 1; // Put null due dates at the end
+          if (!a.dueDate) return 1; // Always place tasks with no due date at the end
           if (!b.dueDate) return -1;
           return multiplier * a.dueDate.localeCompare(b.dueDate);
         }

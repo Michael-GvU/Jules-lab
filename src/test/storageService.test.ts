@@ -45,4 +45,15 @@ describe('storageService', () => {
     expect(retrievedProjects).toHaveLength(1);
     expect(retrievedProjects[0].name).toBe('Persistent Project');
   });
+
+  it('handles corrupted/malformed non-array data gracefully', () => {
+    localStorage.setItem('jules_lab_tasks_v1', JSON.stringify({ invalid: 'object' }));
+    localStorage.setItem('jules_lab_projects_v1', 'not-valid-json');
+
+    const tasks = storageService.getTasks();
+    const projects = storageService.getProjects();
+
+    expect(tasks).toEqual([]);
+    expect(projects).toEqual([]);
+  });
 });
