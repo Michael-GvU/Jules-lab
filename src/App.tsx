@@ -47,8 +47,10 @@ function MainAppContent() {
         />
       )}
 
-      {activeView === 'tasks' && (
+      {(activeView === 'tasks' || activeView === 'board') && (
         <TasksView
+          key={activeView}
+          initialMode={activeView === 'board' ? 'board' : 'list'}
           onOpenNewTaskModal={handleOpenNewTaskModal}
           onEditTask={handleEditTask}
         />

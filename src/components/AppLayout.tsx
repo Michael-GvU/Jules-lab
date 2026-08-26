@@ -31,6 +31,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
   const navItems: { view: ViewMode; label: string; icon: React.ReactNode }[] = [
     { view: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-5 h-5" /> },
     { view: 'tasks', label: 'All Tasks', icon: <CheckSquare className="w-5 h-5" /> },
+    { view: 'board', label: 'Board View', icon: <FolderKanban className="w-5 h-5" /> },
     { view: 'projects', label: 'Projects', icon: <FolderKanban className="w-5 h-5" /> },
   ];
 

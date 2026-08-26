@@ -37,4 +37,4 @@ export interface TaskSortOptions {
   direction: SortDirection;
 }
 
-export type ViewMode = 'landing' | 'dashboard' | 'tasks' | 'projects';
+export type ViewMode = 'landing' | 'dashboard' | 'tasks' | 'projects' | 'board';
